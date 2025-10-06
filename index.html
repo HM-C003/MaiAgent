@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Routing Wireframe</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <meta name="description" content="HTML wireframe for model routing interface">
+</head>
+<body>
+  <header class="app-header" role="banner">
+    <button class="icon-button" id="sidebarToggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="true">☰</button>
+    <h1 class="app-title">Model Routing</h1>
+    <div class="header-actions">
+      <input type="search" class="search-input" placeholder="Search..." aria-label="Search">
+      <button class="primary-button" id="newRouteBtn">New Route</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="Primary">
+      <nav>
+        <ul class="nav-list">
+          <li class="nav-item is-active"><a href="#">Dashboard</a></li>
+          <li class="nav-item"><a href="#models">Models</a></li>
+          <li class="nav-item"><a href="#routes">Routes</a></li>
+          <li class="nav-item"><a href="#logs">Logs</a></li>
+          <li class="nav-item"><a href="#settings">Settings</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content" role="main">
+      <section class="section" id="overview">
+        <h2 class="section-title">Overview</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Total Requests</h3>
+            <p class="metric">128,940</p>
+          </article>
+          <article class="card">
+            <h3>Avg Latency</h3>
+            <p class="metric">142 ms</p>
+          </article>
+          <article class="card">
+            <h3>Error Rate</h3>
+            <p class="metric">0.6%</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="routes">
+        <div class="section-header">
+          <h2 class="section-title">Routes</h2>
+          <div class="section-actions">
+            <select aria-label="Filter by status" class="select">
+              <option>All</option>
+              <option>Active</option>
+              <option>Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="table" role="table" aria-label="Routes table">
+            <thead>
+              <tr>
+                <th scope="col">Route</th>
+                <th scope="col">Model</th>
+                <th scope="col">Traffic</th>
+                <th scope="col">Latency</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>/chat</td>
+                <td>gpt-4o-mini</td>
+                <td>70%</td>
+                <td>120 ms</td>
+                <td><span class="badge success">Active</span></td>
+              </tr>
+              <tr>
+                <td>/summarize</td>
+                <td>claude-3.5</td>
+                <td>20%</td>
+                <td>160 ms</td>
+                <td><span class="badge warning">Degrading</span></td>
+              </tr>
+              <tr>
+                <td>/embed</td>
+                <td>nomic-embed</td>
+                <td>10%</td>
+                <td>80 ms</td>
+                <td><span class="badge draft">Draft</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="activity">
+        <h2 class="section-title">Recent Activity</h2>
+        <ul class="activity-list">
+          <li>09:14 — Updated traffic split for <strong>/chat</strong></li>
+          <li>08:02 — Added new route <strong>/embed</strong></li>
+          <li>Yesterday — Rotated API keys</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="newRouteModal" role="dialog" aria-modal="true" aria-labelledby="newRouteTitle" hidden>
+    <div class="modal-backdrop" data-dismiss></div>
+    <div class="modal-content" role="document">
+      <header class="modal-header">
+        <h3 id="newRouteTitle">Create New Route</h3>
+        <button class="icon-button" data-dismiss aria-label="Close">✕</button>
+      </header>
+      <div class="modal-body">
+        <label class="field">
+          <span>Path</span>
+          <input type="text" placeholder="/my-route">
+        </label>
+        <label class="field">
+          <span>Model</span>
+          <input type="text" placeholder="model-name">
+        </label>
+      </div>
+      <footer class="modal-footer">
+        <button class="secondary-button" data-dismiss>Cancel</button>
+        <button class="primary-button">Create</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+
